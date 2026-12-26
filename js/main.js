@@ -7,10 +7,21 @@ const botaoCancelar = document.querySelector('#cancel-edit-btn')
 const campoPesquisar = document.querySelector('#search-input')
 const botaoLimpar = document.querySelector('#erase-button')
 const filtroSeletor = document.querySelector('#filter-select')
+let tituloEditado
 
 formAdicionar.addEventListener('submit', function(e) {
     e.preventDefault()
     salvarTarefa(campoAdicionaTarefa.value)
+})
+
+formEditar.addEventListener('submit', function(e){
+    e.preventDefault()
+    tituloEditado.textContent = campoEditar.value
+    alterarFormularios()
+})
+
+botaoCancelar.addEventListener('click', function(){
+    alterarFormularios()
 })
 
 function salvarTarefa(texto) {
@@ -21,8 +32,59 @@ function salvarTarefa(texto) {
     titulo.textContent = texto
 
     todo.appendChild(titulo)
+
+    const botaoConcluir = document.createElement('button')
+    botaoConcluir.classList.add('finish-todo')
+
+    const iconeConcluir = document.createElement('i')
+    iconeConcluir.classList.add('fa-solid', 'fa-check')
+
+    botaoConcluir.appendChild(iconeConcluir)
+    todo.appendChild(botaoConcluir)
+
+    botaoConcluir.addEventListener('click', function(){
+        todo.classList.toggle('done')
+    })
+
+    const botaoEditar = document.createElement('button')
+    botaoEditar.classList.add('edit-todo')
+
+    const iconeEditar = document.createElement('i')
+    iconeEditar.classList.add('fa-solid', 'fa-pen')
+
+    botaoEditar.appendChild(iconeEditar)
+    todo.appendChild(botaoEditar)
+
+    botaoEditar.addEventListener('click', function(){
+        alterarFormularios()
+
+        campoEditar.value = titulo.textContent
+        tituloEditado = titulo
+    })
+
+
+    const botaoRemover = document.createElement('button')
+    botaoRemover.classList.add('remove-todo')
+
+    const iconeRemover = document.createElement('i')
+    iconeRemover.classList.add('fa-solid', 'fa-xmark')
+
+    botaoRemover.appendChild(iconeRemover)
+    todo.appendChild(botaoRemover)
+
+    botaoRemover.addEventListener('click', function(){
+        todo.remove()
+    })
+
+
     listaTarefas.appendChild(todo)
     campoAdicionaTarefa.value = ''
     campoAdicionaTarefa.focus()
 
+}
+
+function alterarFormularios() {
+        formEditar.classList.toggle('hide')
+        formAdicionar.classList.toggle('hide')
+        listaTarefas.classList.toggle('hide')
 }
