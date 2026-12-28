@@ -8,10 +8,27 @@ const campoPesquisar = document.querySelector('#search-input')
 const botaoLimpar = document.querySelector('#erase-button')
 const filtroSeletor = document.querySelector('#filter-select')
 let tituloEditado
+let tarefas = []
+
+function guardarTarefas() {
+    localStorage.setItem('tarefas', JSON.stringify(tarefas))
+}
+
+function carregarTarefas() {
+    const guardado = localStorage.getItem('tarefas')
+    if (guardado) {
+        tarefas = JSON.parse(guardado)
+        tarefas.forEach(function(tarefa) {
+            salvarTarefa(tarefa.texto, tarefa.feita)
+        });
+    }
+}
 
 formAdicionar.addEventListener('submit', function(e) {
     e.preventDefault()
-    salvarTarefa(campoAdicionaTarefa.value)
+    tarefas.push({texto: campoAdicionaTarefa.value, feita: false})
+    guardarTarefas()
+    salvarTarefa(campoAdicionaTarefa.value, false)
 })
 
 formEditar.addEventListener('submit', function(e){
@@ -24,9 +41,13 @@ botaoCancelar.addEventListener('click', function(){
     alterarFormularios()
 })
 
-function salvarTarefa(texto) {
+function salvarTarefa(texto, feita) {
     const todo = document.createElement('div')
     todo.classList.add('todo')
+
+    if (feita) {
+        todo.classList.add('done')
+    }
 
     const titulo = document.createElement('h3')
     titulo.textContent = texto
@@ -88,3 +109,6 @@ function alterarFormularios() {
         formAdicionar.classList.toggle('hide')
         listaTarefas.classList.toggle('hide')
 }
+
+
+carregarTarefas()
