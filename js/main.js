@@ -78,6 +78,7 @@ formAdicionar.addEventListener('submit', function(e) {
     tarefas.push({id: id, texto: campoAdicionaTarefa.value, feita: false})
     guardarTarefas()
     salvarTarefa(campoAdicionaTarefa.value, false, id)
+    filtrarTarefas()
 })
 
 formEditar.addEventListener('submit', function(e){
@@ -90,6 +91,7 @@ formEditar.addEventListener('submit', function(e){
     tarefa.texto = campoEditar.value
     guardarTarefas()
     alterarFormularios()
+    filtrarTarefas()
 })
 
 formPesquisar.addEventListener('submit', function(e){
@@ -131,6 +133,7 @@ function salvarTarefa(texto, feita, id) {
 
         tarefa.feita = todo.classList.contains('done')
         guardarTarefas()
+        filtrarTarefas()
     })
 
     const botaoEditar = document.createElement('button')
@@ -185,3 +188,4 @@ function alterarFormularios() {
 
 
 carregarTarefas()
+filtrarTarefas()
