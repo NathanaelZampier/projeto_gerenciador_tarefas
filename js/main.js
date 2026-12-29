@@ -29,19 +29,36 @@ function carregarTarefas() {
 
 function filtrarTarefas() {
         const busca = campoPesquisar.value.toLowerCase()
+        const status = filtroSeletor.value
 
         const todos = document.querySelectorAll('.todo')
 
         todos.forEach(function(todo){
             const texto = todo.querySelector('h3').textContent.toLowerCase()
 
-            if (texto.includes(busca)) {
-            todo.classList.remove('hide')
+            const combinaBusca = texto.includes(busca)
+
+            let combinaStatus
+
+            if (status === 'all') {
+                combinaStatus = true
+            } else  if (status === 'done') {
+                combinaStatus = todo.classList.contains('done')
             } else {
-            todo.classList.add('hide')
+                combinaStatus = !todo.classList.contains('done')
+            }
+
+            if (combinaBusca && combinaStatus) {
+                todo.classList.remove('hide')
+            } else {
+                todo.classList.add('hide')
             }
         })
 }
+
+filtroSeletor.addEventListener('change', function(){
+    filtrarTarefas()
+})
 
 botaoLimpar.addEventListener('click', function(){
     campoPesquisar.value = ''
