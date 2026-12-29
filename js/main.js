@@ -7,6 +7,7 @@ const botaoCancelar = document.querySelector('#cancel-edit-btn')
 const campoPesquisar = document.querySelector('#search-input')
 const botaoLimpar = document.querySelector('#erase-button')
 const filtroSeletor = document.querySelector('#filter-select')
+const formPesquisar = document.querySelector('#form-pesquisar')
 let tituloEditado
 let idEditado
 let tarefas = []
@@ -24,6 +25,35 @@ function carregarTarefas() {
         });
     }
 }
+
+
+function filtrarTarefas() {
+        const busca = campoPesquisar.value.toLowerCase()
+
+        const todos = document.querySelectorAll('.todo')
+
+        todos.forEach(function(todo){
+            const texto = todo.querySelector('h3').textContent.toLowerCase()
+
+            if (texto.includes(busca)) {
+            todo.classList.remove('hide')
+            } else {
+            todo.classList.add('hide')
+            }
+        })
+}
+
+botaoLimpar.addEventListener('click', function(){
+    campoPesquisar.value = ''
+    filtrarTarefas()
+    campoPesquisar.focus()
+
+})
+
+campoPesquisar.addEventListener('input', function(){
+    filtrarTarefas()
+})
+
 
 formAdicionar.addEventListener('submit', function(e) {
     e.preventDefault()
@@ -43,6 +73,10 @@ formEditar.addEventListener('submit', function(e){
     tarefa.texto = campoEditar.value
     guardarTarefas()
     alterarFormularios()
+})
+
+formPesquisar.addEventListener('submit', function(e){
+    e.preventDefault()
 })
 
 botaoCancelar.addEventListener('click', function(){

@@ -49,11 +49,6 @@ input, select {
     padding: 0.25rem 0.5rem;
 }
 
-
-.hide {
-    display: none;
-}
-
 /* header */
 
 .todo-container {
@@ -161,4 +156,9 @@ background-color: #351bac;
     color: #ffffff;
     text-decoration: line-through;
     font-style: italic;
+}
+
+
+.hide {
+    display: none;
 }
