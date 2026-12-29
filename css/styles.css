@@ -159,6 +159,62 @@ background-color: #351bac;
 }
 
 
+.form-control input {
+    flex: 1;
+    min-width: 0;
+}
+
+.todo h3 {
+    min-width: 0;
+}
+
+.todo button {
+    flex-shrink: 0;
+}
+
+@media (max-width: 500px) {
+    body {
+        padding: 0 .75rem;
+        background-attachment: scroll;
+    }
+
+    .todo-container {
+        margin: 1.5rem auto;
+        padding: 1rem;
+    }
+
+    .todo-container h1 {
+        font-size: 1.5rem;
+    }
+
+    #todo-form,
+    #edit-form {
+        padding: .75rem 0;
+    }
+
+    #toolbar {
+        flex-direction: column;
+        gap: 1rem;
+        padding: .75rem 0;
+    }
+
+    #search,
+    #filter {
+        width: 100%;
+        margin-right: 0;
+        padding-right: 0;
+    }
+
+    .todo {
+        padding: .6rem .5rem;
+    }
+
+    input,
+    select {
+        font-size: 1rem;
+    }
+}
+
 .hide {
     display: none;
 }
