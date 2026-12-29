@@ -8,6 +8,7 @@ const campoPesquisar = document.querySelector('#search-input')
 const botaoLimpar = document.querySelector('#erase-button')
 const filtroSeletor = document.querySelector('#filter-select')
 let tituloEditado
+let idEditado
 let tarefas = []
 
 function guardarTarefas() {
@@ -19,21 +20,28 @@ function carregarTarefas() {
     if (guardado) {
         tarefas = JSON.parse(guardado)
         tarefas.forEach(function(tarefa) {
-            salvarTarefa(tarefa.texto, tarefa.feita)
+            salvarTarefa(tarefa.texto, tarefa.feita, tarefa.id)
         });
     }
 }
 
 formAdicionar.addEventListener('submit', function(e) {
     e.preventDefault()
-    tarefas.push({texto: campoAdicionaTarefa.value, feita: false})
+    const id = Date.now()
+    tarefas.push({id: id, texto: campoAdicionaTarefa.value, feita: false})
     guardarTarefas()
-    salvarTarefa(campoAdicionaTarefa.value, false)
+    salvarTarefa(campoAdicionaTarefa.value, false, id)
 })
 
 formEditar.addEventListener('submit', function(e){
     e.preventDefault()
     tituloEditado.textContent = campoEditar.value
+
+    const tarefa = tarefas.find(function(t){
+        return t.id === idEditado
+    })
+    tarefa.texto = campoEditar.value
+    guardarTarefas()
     alterarFormularios()
 })
 
@@ -41,7 +49,7 @@ botaoCancelar.addEventListener('click', function(){
     alterarFormularios()
 })
 
-function salvarTarefa(texto, feita) {
+function salvarTarefa(texto, feita, id) {
     const todo = document.createElement('div')
     todo.classList.add('todo')
 
@@ -65,6 +73,13 @@ function salvarTarefa(texto, feita) {
 
     botaoConcluir.addEventListener('click', function(){
         todo.classList.toggle('done')
+
+        const tarefa = tarefas.find(function(t){
+            return t.id === id
+        })
+
+        tarefa.feita = todo.classList.contains('done')
+        guardarTarefas()
     })
 
     const botaoEditar = document.createElement('button')
@@ -81,6 +96,7 @@ function salvarTarefa(texto, feita) {
 
         campoEditar.value = titulo.textContent
         tituloEditado = titulo
+        idEditado = id
     })
 
 
@@ -95,6 +111,12 @@ function salvarTarefa(texto, feita) {
 
     botaoRemover.addEventListener('click', function(){
         todo.remove()
+
+        tarefas = tarefas.filter(function(t){
+            return t.id !== id
+        })
+
+        guardarTarefas()
     })
 
 
